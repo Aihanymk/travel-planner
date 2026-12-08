@@ -20,4 +20,5 @@ report "$(grep -rln "Http[A-Za-z]*Repository(" lib/ | grep -v -e main.dart -e 'h
 # 5. No swallowed errors.
 report "$(grep -rn "catch (e) {}" lib/)"
 
+[ $status -eq 0 ] && echo "OK: all 5 layer rules hold."
 exit $status
