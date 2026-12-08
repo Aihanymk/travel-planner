@@ -1,5 +1,3 @@
-// Validation rules as plain functions, so they are unit-tested without a widget.
-
 String? validateCountryName(String? value) {
   final text = value?.trim() ?? '';
   if (text.isEmpty) return 'Enter a country';
@@ -18,6 +16,15 @@ String? validateBudget(String? value) {
 
 String? validateRequiredDate(DateTime? value) =>
     value == null ? 'Pick a date' : null;
+
+String? validateEndDate(DateTime? end, DateTime? start) {
+  final required = validateRequiredDate(end);
+  if (required != null) return required;
+  if (start != null && !end!.isAfter(start)) {
+    return 'End date must be after the start date';
+  }
+  return null;
+}
 
 double parseBudget(String text) =>
     double.tryParse(text.trim().replaceAll(',', '.')) ?? 0;
