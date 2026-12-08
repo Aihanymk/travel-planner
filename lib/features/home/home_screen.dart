@@ -9,7 +9,6 @@ import '../trips/trips_model.dart';
 import '../trips/trips_screen.dart';
 import 'widgets/trips_badge_icon.dart';
 
-/// The two lists behind a NavigationBar.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -23,6 +22,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadOnce());
+  }
+
+  void _loadOnce() {
+    if (!mounted) return;
     final catalogue = context.read<CatalogueModel>();
     final trips = context.read<TripsModel>();
     if (catalogue.items.isEmpty && !catalogue.loading) {
