@@ -5,8 +5,6 @@ import '../trip_validators.dart';
 import 'date_field.dart';
 import 'trip_choice_fields.dart';
 
-/// The fields of the trip form. Controllers and values are owned by the
-/// form's State; this widget only lays them out.
 class TripFormFields extends StatelessWidget {
   const TripFormFields({
     super.key,
@@ -68,7 +66,7 @@ class TripFormFields extends StatelessWidget {
           label: 'End date',
           value: end,
           onPicked: onEnd,
-          validator: validateRequiredDate,
+          validator: (value) => validateEndDate(value, start),
         ),
         gap,
         TextFormField(
