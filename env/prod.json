@@ -1,0 +1,5 @@
+{
+  "ENV": "prod",
+  "TRIPS_HOST": "YOUR_PROJECT_ID.mockapi.io",
+  "TRIPS_PATH": "/api/v1"
+}
