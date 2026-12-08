@@ -2,7 +2,7 @@ name: travel_planner
 description: "Travel Planner: browse countries from REST Countries and plan your own trips on a CRUD backend."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.13.3
