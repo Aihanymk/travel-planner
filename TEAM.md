@@ -1,6 +1,6 @@
 # TEAM
 
-> This Lab 2 is done **individually**: <write here why, e.g. "no pair in my group" / "pair split in week N">, agreed with <instructor> on <date>.
+> This Lab 2 is done **individually**: the instructor allowed it.
 > With no second person, R2 (review by the partner) and R3 (35 % each) cannot apply as written; the workflow below keeps the same discipline.
 
 ## Owners
@@ -15,14 +15,14 @@
 
 ## Workflow
 
-- One branch per feature: `feature/core-api`, `feature/catalogue`, `feature/trips`, `feature/auth-settings`, `feature/release`.
-- Every branch reaches `main` through a pull request; I read the diff in the PR and leave at least one comment before merging.
-- Commit messages name the change ("add offline cache for countries"), never "fix", "wip", "final".
+- The base app was built on `main` in small commits, each checked with analyze, tests and `tool/check_layers.sh`.
+- The change after v1.0.0 (pool task 6, end date after start date) went through a branch, `end-after-start`, and a pull request (#1). I reviewed the diff there before merging.
+- Commit messages name the change ("decode JSON as UTF-8 bytes…"), never "fix", "wip", "final".
 
 ## Backend
 
 - **Catalogue:** REST Countries v5, `https://api.restcountries.com/countries/v5` (free API key, passed as `COUNTRIES_KEY`).
-- **Collection:** MockAPI.io, resource `trips`, base URL `https://<project-id>.mockapi.io/api/v1/trips` (`TRIPS_HOST`, `TRIPS_PATH`).
+- **Collection:** MockAPI.io, resource `trips`, base URL `https://6b182674130972d84bdd0e87.mockapi.io/api/v1/trips` (`TRIPS_HOST`, `TRIPS_PATH`).
 - **Sign-in:** dummyjson.com `/auth/login`.
 - Postman screenshots of both APIs: `docs/postman-countries.png`, `docs/postman-trips.png`.
 
@@ -30,7 +30,14 @@
 
 ```
 $ git shortlog -sn
-<paste on the day of the defence>
+    29  Aihanym Kinayatova
+     1  Aihanymk
+```
+
+"Aihanymk" is the merge commit of PR #1, made in the GitHub web interface, which signs with the GitHub account name. All of it is my work.
+
+```
+
 ```
 
 ## Decisions
