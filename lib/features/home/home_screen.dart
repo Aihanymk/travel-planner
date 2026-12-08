@@ -47,9 +47,9 @@ class _HomeScreenState extends State<HomeScreen> {
             selectedIcon: Icon(Icons.public),
             label: 'Countries',
           ),
-          NavigationDestination(
-            icon: const TripsBadgeIcon(selected: false),
-            selectedIcon: const TripsBadgeIcon(selected: true),
+          const NavigationDestination(
+            icon: TripsBadgeIcon(selected: false),
+            selectedIcon: TripsBadgeIcon(selected: true),
             label: 'My trips',
           ),
         ],

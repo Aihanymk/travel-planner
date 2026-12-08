@@ -54,9 +54,9 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: Text('Environment'),
                 subtitle: Text(Env.name),
               ),
-              ListTile(
-                leading: const Icon(Icons.dns_outlined),
-                title: const Text('Hosts'),
+              const ListTile(
+                leading: Icon(Icons.dns_outlined),
+                title: Text('Hosts'),
                 subtitle: Text(
                   Env.useFakes
                       ? 'fakes, no network'

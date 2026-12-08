@@ -11,7 +11,9 @@ void main() {
   testWidgets('catalogue: offline error and Retry', (tester) async {
     // A delay, so the loading state is visible between the tap and the answer.
     const delay = Duration(milliseconds: 100);
-    final model = CatalogueModel(FakeCountriesRepository(fail: true, delay: delay));
+    final model = CatalogueModel(
+      FakeCountriesRepository(fail: true, delay: delay),
+    );
 
     unawaited(model.load());
     await tester.pumpWidget(

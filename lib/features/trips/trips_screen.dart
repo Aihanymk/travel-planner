@@ -16,14 +16,12 @@ class TripsScreen extends StatelessWidget {
   const TripsScreen({super.key});
 
   static Future<void> openForm(BuildContext context, TripFormArgs args) async {
-    final saved = await Navigator.of(
-      context,
-    ).pushNamed<Trip>(Routes.tripForm, arguments: args);
+    final saved = await Navigator.of(context)
+        .pushNamed<Trip>(Routes.tripForm, arguments: args);
     if (!context.mounted) return;
     if (saved == null) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('${saved.countryName} saved')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('${saved.countryName} saved')));
   }
 
   Future<void> _delete(BuildContext context, Trip trip) async {

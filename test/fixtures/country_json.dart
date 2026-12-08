@@ -19,4 +19,5 @@ const kazakhstanJson = '''
 }
 ''';
 
-String countriesPage(String objects) => '{"data": {"objects": [$objects], "meta": {"total": 1}}}';
+String countriesPage(String objects) =>
+    '{"data": {"objects": [$objects], "meta": {"total": 1}}}';

@@ -29,7 +29,11 @@ void main() {
       expect(
         () => Country.fromJson(json),
         throwsA(
-          isA<JsonFieldException>().having((e) => e.field, 'field', 'population'),
+          isA<JsonFieldException>().having(
+            (e) => e.field,
+            'field',
+            'population',
+          ),
         ),
       );
     });

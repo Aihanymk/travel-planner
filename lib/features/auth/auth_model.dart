@@ -4,7 +4,7 @@ import '../../core/storage/secure_store.dart';
 import 'auth_repository.dart';
 
 class AuthModel extends ChangeNotifier {
-  AuthModel(this._repo, this._store, {String? token}) : _token = token;
+  AuthModel(this._repo, this._store, {this._token});
 
   final AuthRepository _repo;
   final SecureStore _store;

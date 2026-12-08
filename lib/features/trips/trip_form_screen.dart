@@ -114,7 +114,9 @@ class _TripFormScreenState extends State<TripFormScreen> {
       canPop: !_dirty || _saving,
       onPopInvokedWithResult: _onPop,
       child: Scaffold(
-        appBar: AppBar(title: Text(_original == null ? 'New trip' : 'Edit trip')),
+        appBar: AppBar(
+          title: Text(_original == null ? 'New trip' : 'Edit trip'),
+        ),
         body: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,

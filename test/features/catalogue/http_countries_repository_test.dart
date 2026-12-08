@@ -26,12 +26,15 @@ HttpCountriesRepository repoWith(
   cache ?? MemoryCountriesCache(),
 );
 
+http.Response jsonResponse(String body, [int status = 200]) =>
+    http.Response.bytes(utf8.encode(body), status);
+
 void main() {
   group('HttpCountriesRepository', () {
     test('reads data.objects and saves the full list to the cache', () async {
       final cache = MemoryCountriesCache();
       final repo = repoWith(
-        (_) async => http.Response(countriesPage(kazakhstanJson), 200),
+        (_) async => jsonResponse(countriesPage(kazakhstanJson)),
         cache,
       );
 
@@ -42,26 +45,27 @@ void main() {
       expect(cache.saved, hasLength(1));
     });
 
-    test('a broken field → BadResponseException naming resource and field', () async {
-      final broken = kazakhstanJson.replaceFirst(
-        '"population": 20592571',
-        '"population": "many"',
-      );
-      final repo = repoWith(
-        (_) async => http.Response(countriesPage(broken), 200),
-      );
+    test(
+      'a broken field → BadResponseException naming resource and field',
+      () async {
+        final broken = kazakhstanJson.replaceFirst(
+          '"population": 20592571',
+          '"population": "many"',
+        );
+        final repo = repoWith((_) async => jsonResponse(countriesPage(broken)));
 
-      await expectLater(
-        repo.search(),
-        throwsA(
-          isA<BadResponseException>().having(
-            (e) => e.detail,
-            'detail',
-            allOf(contains('countries'), contains('population')),
+        await expectLater(
+          repo.search(),
+          throwsA(
+            isA<BadResponseException>().having(
+              (e) => e.detail,
+              'detail',
+              allOf(contains('countries'), contains('population')),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
 
     test('offline with a cache → the saved list, flagged', () async {
       final saved = Country.fromJson(

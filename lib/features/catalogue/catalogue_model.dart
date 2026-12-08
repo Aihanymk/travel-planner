@@ -5,7 +5,7 @@ import 'countries_repository.dart';
 import 'country.dart';
 
 class CatalogueModel extends ChangeNotifier {
-  CatalogueModel(this._repo, {String? region}) : _region = region;
+  CatalogueModel(this._repo, {this._region});
 
   final CountriesRepository _repo;
 

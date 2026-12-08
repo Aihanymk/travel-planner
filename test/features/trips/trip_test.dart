@@ -6,7 +6,6 @@ import 'package:travel_planner/features/trips/trip_status.dart';
 
 import '../../fixtures/trip_json.dart';
 
-
 void main() {
   group('Trip.fromJson', () {
     test('parses a MockAPI object; an int budget becomes a double', () {
@@ -24,7 +23,9 @@ void main() {
 
       expect(
         () => Trip.fromJson(json),
-        throwsA(isA<JsonFieldException>().having((e) => e.field, 'field', 'budget')),
+        throwsA(
+          isA<JsonFieldException>().having((e) => e.field, 'field', 'budget'),
+        ),
       );
     });
 

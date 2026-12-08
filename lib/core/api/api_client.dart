@@ -10,21 +10,18 @@ import 'package:http/io_client.dart';
 import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
-/// The only class that talks HTTP. One instance per host.
 class ApiClient {
   ApiClient(
     this._client, {
     required this.host,
-    required SecureStore store,
+    required this._store,
     this.defaultQuery = const {},
     this.sendToken = true,
     this.timeout = const Duration(seconds: 10),
-  }) : _store = store;
+  });
 
-  /// The real client for main.dart, so main.dart never imports package:http.
-  static http.Client defaultHttpClient() => IOClient(
-    HttpClient()..connectionTimeout = const Duration(seconds: 10),
-  );
+  static http.Client defaultHttpClient() =>
+      IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 10));
 
   final http.Client _client;
   final SecureStore _store;
@@ -46,7 +43,7 @@ class ApiClient {
 
   dynamic decode(http.Response response) {
     try {
-      return jsonDecode(response.body);
+      return jsonDecode(utf8.decode(response.bodyBytes));
     } on FormatException catch (e) {
       throw BadResponseException('not JSON: ${e.message}');
     }
@@ -80,7 +77,6 @@ class ApiClient {
     }
 
     if (kDebugMode) {
-      // Path only: the query may carry an API key, and the token is never logged.
       log(
         '$method $path -> ${response.statusCode} (${watch.elapsedMilliseconds} ms)',
         name: 'api',

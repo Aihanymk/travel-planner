@@ -23,43 +23,45 @@ class App extends StatelessWidget {
   /// Decided once in main() from the token in secure storage.
   final bool signedIn;
 
-  static Route<dynamic>? _route(RouteSettings settings) => switch (settings.name) {
-    Routes.home => MaterialPageRoute<void>(
-      settings: settings,
-      builder: (_) => const HomeScreen(),
-    ),
-    Routes.login => MaterialPageRoute<void>(
-      settings: settings,
-      builder: (_) => const LoginScreen(),
-    ),
-    Routes.countryDetail => MaterialPageRoute<void>(
-      settings: settings,
-      builder: (context) => ChangeNotifierProvider(
-        create: (_) {
-          final model = CountryDetailModel(
-            context.read<CountriesRepository>(),
-            settings.arguments as Country,
-          );
-          unawaited(model.load());
-          return model;
-        },
-        child: const CountryDetailScreen(),
-      ),
-    ),
-    Routes.tripForm => MaterialPageRoute<Trip>(
-      settings: settings,
-      builder: (_) => TripFormScreen(args: settings.arguments as TripFormArgs),
-    ),
-    Routes.settings => MaterialPageRoute<void>(
-      settings: settings,
-      builder: (_) => const SettingsScreen(),
-    ),
-    Routes.about => MaterialPageRoute<void>(
-      settings: settings,
-      builder: (_) => const AboutScreen(),
-    ),
-    _ => null,
-  };
+  static Route<dynamic>? _route(RouteSettings settings) =>
+      switch (settings.name) {
+        Routes.home => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const HomeScreen(),
+        ),
+        Routes.login => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const LoginScreen(),
+        ),
+        Routes.countryDetail => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (context) => ChangeNotifierProvider(
+            create: (_) {
+              final model = CountryDetailModel(
+                context.read<CountriesRepository>(),
+                settings.arguments as Country,
+              );
+              unawaited(model.load());
+              return model;
+            },
+            child: const CountryDetailScreen(),
+          ),
+        ),
+        Routes.tripForm => MaterialPageRoute<Trip>(
+          settings: settings,
+          builder: (_) =>
+              TripFormScreen(args: settings.arguments as TripFormArgs),
+        ),
+        Routes.settings => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const SettingsScreen(),
+        ),
+        Routes.about => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const AboutScreen(),
+        ),
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {

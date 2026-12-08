@@ -39,7 +39,8 @@ class TripFormFields extends StatelessWidget {
   final ValueChanged<TripStatus> onStatus;
   final VoidCallback onDone;
 
-  static void _unfocus(BuildContext context) => FocusScope.of(context).unfocus();
+  static void _unfocus(BuildContext context) =>
+      FocusScope.of(context).unfocus();
 
   @override
   Widget build(BuildContext context) {

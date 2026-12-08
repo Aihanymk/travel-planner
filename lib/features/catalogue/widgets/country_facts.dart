@@ -39,9 +39,8 @@ class CountryFacts extends StatelessWidget {
         _fact(
           Icons.payments_outlined,
           'Currencies',
-          [for (final cur in c.currencies) '${cur.name} (${cur.code})'].join(
-            ', ',
-          ),
+          [for (final cur in c.currencies) '${cur.name} (${cur.code})']
+              .join(', '),
         ),
         _fact(
           Icons.my_location,

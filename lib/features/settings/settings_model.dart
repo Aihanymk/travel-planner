@@ -6,12 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsModel extends ChangeNotifier {
   SettingsModel(
     this._prefs, {
-    required bool dark,
-    String? defaultRegion,
-    String? avatarPath,
-  }) : _dark = dark,
-       _defaultRegion = defaultRegion,
-       _avatarPath = avatarPath;
+    required this._dark,
+    this._defaultRegion,
+    this._avatarPath,
+  });
 
   static const darkKey = 'darkMode';
   static const regionKey = 'defaultRegion';

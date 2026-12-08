@@ -25,7 +25,7 @@ class HttpCountriesRepository implements CountriesRepository {
         query: {
           'limit': '100',
           if (query.isNotEmpty) 'q': query,
-          if (region != null) 'region': region,
+          'region': ?region,
         },
       );
       final items = _parseList(_api.decode(response));

@@ -29,7 +29,9 @@ class FileCountriesCache implements CountriesCache {
     if (!await file.exists()) return null;
     try {
       final data = jsonDecode(await file.readAsString()) as List<dynamic>;
-      return [for (final e in data) Country.fromJson(e as Map<String, dynamic>)];
+      return [
+        for (final e in data) Country.fromJson(e as Map<String, dynamic>),
+      ];
     } on FormatException {
       return null;
     } on JsonFieldException {

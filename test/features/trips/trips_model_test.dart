@@ -35,16 +35,19 @@ void main() {
       expect(model.loading, isFalse);
     });
 
-    test('a new trip is added as the server returned it, with its id', () async {
-      final model = TripsModel(FakeTripsRepository());
-      await model.load();
+    test(
+      'a new trip is added as the server returned it, with its id',
+      () async {
+        final model = TripsModel(FakeTripsRepository());
+        await model.load();
 
-      final saved = await model.save(draft());
+        final saved = await model.save(draft());
 
-      expect(saved.id, isNotNull);
-      expect(model.items.last.id, saved.id);
-      expect(model.count, 3);
-    });
+        expect(saved.id, isNotNull);
+        expect(model.items.last.id, saved.id);
+        expect(model.count, 3);
+      },
+    );
 
     test('delete removes the trip only after the server said yes', () async {
       final model = TripsModel(FakeTripsRepository());

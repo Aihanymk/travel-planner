@@ -38,9 +38,9 @@ class CountryDetailScreen extends StatelessWidget {
     );
     if (!context.mounted) return;
     if (saved == null) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Trip to ${saved.countryName} saved')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Trip to ${saved.countryName} saved')),
+    );
   }
 
   @override

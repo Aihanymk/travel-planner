@@ -68,12 +68,13 @@ class _LoginScreenState extends State<LoginScreen> {
               decoration: const InputDecoration(labelText: 'Username'),
               textInputAction: TextInputAction.next,
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
-              validator: (v) => (v ?? '').trim().isEmpty ? 'Enter a username' : null,
+              validator: (v) =>
+                  (v ?? '').trim().isEmpty ? 'Enter a username' : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _password,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Password',
                 helperText: Env.useFakes
                     ? 'Demo: any username, password "password"'
@@ -83,11 +84,15 @@ class _LoginScreenState extends State<LoginScreen> {
               textInputAction: TextInputAction.done,
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
               onFieldSubmitted: (_) => _submit(),
-              validator: (v) => (v ?? '').length < 4 ? 'At least 4 characters' : null,
+              validator: (v) =>
+                  (v ?? '').length < 4 ? 'At least 4 characters' : null,
             ),
             if (error != null) ...[
               const SizedBox(height: 12),
-              Text(error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              Text(
+                error,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ],
             const SizedBox(height: 24),
             BusyButton(label: 'Sign in', busy: _busy, onPressed: _submit),
